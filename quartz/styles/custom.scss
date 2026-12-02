@@ -2,6 +2,15 @@
 
 // put your custom CSS here!
 
+// ===== 系统字体栈（fontOrigin: local，消除 Google Fonts 跨域请求） =====
+// 此段位于 @layer quartz-base 之外，优先级高于主题层生成的字体变量。
+:root {
+  --titleFont: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --headerFont: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --bodyFont: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --codeFont: "Cascadia Code", Consolas, "SF Mono", Menlo, ui-monospace, monospace;
+}
+
 // ===== Viewer.js 图片查看器 =====
 // Viewer.js 自带样式，仅需补充少量覆盖
 
@@ -46,3 +55,36 @@ article img:hover {
 }
 
 // Viewer.js 适配亮色模式（默认深色，无需额外处理）
+
+// ===== 搜索框快捷键提示徽标 =====
+// 由 searchHotkey.inline.ts 注入到 .search-button 内；/ 键唤起搜索，Ctrl/Cmd+K 为插件内置。
+.search > .search-button {
+  // 给徽标留出右侧空间（原 padding-right: 0 -> 1rem 已含图标间距，这里仅微调）
+  gap: 0.25rem;
+}
+
+.search-kbd-hint {
+  margin-left: auto;
+  padding: 0 0.3rem;
+  font-family: inherit;
+  font-size: 0.7em;
+  line-height: 1.4;
+  color: var(--gray);
+  background: var(--lightgray);
+  border: 1px solid var(--gray);
+  border-radius: 3px;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+.search > .search-button:hover .search-kbd-hint {
+  opacity: 1;
+}
+
+// 搜索打开（容器 active）时按钮被遮罩，徽标随按钮一起不可见，无需额外处理。
+
+@media all and (max-width: 800px) {
+  .search-kbd-hint {
+    display: none;
+  }
+}
