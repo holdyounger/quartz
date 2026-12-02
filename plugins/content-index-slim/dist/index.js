@@ -1,4 +1,4 @@
-import path from 'path';
+﻿import path from 'path';
 import fs from 'fs/promises';
 
 var __defProp = Object.defineProperty;
@@ -2307,7 +2307,7 @@ function generateRSSFeed(cfg, idx, options, limit) {
     </channel>
   </rss>`;
 }
-var ContentIndex = (opts) => {
+var ContentIndexSlim = (opts) => {
   const options = { ...defaultOptions, ...opts };
   const emitAll = async (ctx, content) => {
     const cfg = ctx.cfg.configuration;
@@ -2381,6 +2381,6 @@ var ContentIndex = (opts) => {
   };
 };
 
-export { ContentIndex };
+export { ContentIndexSlim };
 //# sourceMappingURL=index.js.map
 //# sourceMappingURL=index.js.map

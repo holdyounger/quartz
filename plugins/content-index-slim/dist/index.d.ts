@@ -1,4 +1,4 @@
-import { FullSlug, FilePath, SimpleSlug, QuartzEmitterPlugin } from '@quartz-community/types';
+﻿import { FullSlug, FilePath, SimpleSlug, QuartzEmitterPlugin } from '@quartz-community/types';
 export { QuartzEmitterPlugin } from '@quartz-community/types';
 
 type ContentIndexMap = Map<FullSlug, ContentDetails>;
@@ -23,6 +23,6 @@ interface Options {
     rssRecentNotesText?: string;
     rssLastFewNotesText?: (count: number) => string;
 }
-declare const ContentIndex: QuartzEmitterPlugin<Partial<Options>>;
+declare const ContentIndexSlim: QuartzEmitterPlugin<Partial<Options>>;
 
-export { type ContentDetails, ContentIndex, type ContentIndexMap };
+export { type ContentDetails, ContentIndexSlim, type ContentIndexMap };
