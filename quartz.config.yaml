@@ -149,6 +149,13 @@ plugins:
       enableSiteMap: true
       enableRSS: true
       maxContentChars: 300
+  - source:
+      repo: github:holdyounger/quartz
+      ref: v5
+      subdir: plugins/localize-katex
+      name: localize-katex
+    enabled: true
+    order: 1000
   - source: github:quartz-community/favicon
     enabled: true
   - source: github:quartz-community/og-image

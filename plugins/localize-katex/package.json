@@ -1,0 +1,23 @@
+{
+  "name": "@wiki-ming/localize-katex",
+  "version": "1.0.0",
+  "description": "Rewrites KaTeX CDN URLs in generated HTML to self-hosted /static/katex assets so no render-blocking external CSS is requested.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "quartz": {
+    "name": "localize-katex",
+    "displayName": "Localize KaTeX",
+    "category": "emitter",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOrder": 1000,
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "optionSchema": {}
+  }
+}
