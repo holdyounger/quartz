@@ -4,8 +4,6 @@ configuration:
   pageTitleSuffix: " | 蒙塔理斯"
   enableSPA: true
   enablePopovers: true
-  analytics:
-    provider: plausible
   locale: zh-CN
   baseUrl: holdyounger.github.io
   ignorePatterns:
@@ -130,15 +128,27 @@ plugins:
   - source: github:quartz-community/latex
     enabled: true
     order: 80
+  - source:
+      repo: github:holdyounger/quartz
+      ref: v5
+      subdir: plugins/lazy-images
+      name: lazy-images
+    enabled: true
+    order: 900
   - source: github:quartz-community/remove-draft
     enabled: true
   - source: github:quartz-community/alias-redirects
     enabled: false
-  - source: github:quartz-community/content-index
+  - source:
+      repo: github:holdyounger/quartz
+      ref: v5
+      subdir: plugins/content-index-slim
+      name: content-index-slim
     enabled: true
     options:
       enableSiteMap: true
       enableRSS: true
+      maxContentChars: 300
   - source: github:quartz-community/favicon
     enabled: true
   - source: github:quartz-community/og-image
@@ -163,6 +173,7 @@ plugins:
     layout:
       position: right
       priority: 10
+      condition: not-index
   - source: github:quartz-community/search
     enabled: true
     layout:

@@ -1,0 +1,23 @@
+{
+  "name": "@wiki-ming/lazy-images",
+  "version": "1.0.0",
+  "description": "Adds loading=\"lazy\" and decoding=\"async\" to all images so long articles do not block first paint.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "quartz": {
+    "name": "lazy-images",
+    "displayName": "Lazy Images",
+    "category": "transformer",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "requiresInstall": false,
+    "dependencies": [],
+    "defaultOrder": 90,
+    "defaultEnabled": true,
+    "defaultOptions": {},
+    "optionSchema": {}
+  }
+}
