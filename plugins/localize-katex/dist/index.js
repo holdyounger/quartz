@@ -1,16 +1,22 @@
-// localize-katex：把构建产物里的 KaTeX CDN 链接改成本地 /static/katex/*，并把静态资源复制进输出目录。
+// localize-cdn（沿用 localize-katex 目录名）：把构建产物里的 CDN 引用改成本地 /static/ 资源。
 //
-// 背景：latex 插件在 <head> 注入 https://cdn.jsdelivr.net/npm/katex@x/dist/katex.min.css，
-// 这是阻塞渲染的样式表；在国内网络下 jsdelivr 经常很慢或不可达，导致整页等待。
-// 静态资源放在 quartz/static/katex（katex.min.css + fonts + copy-tex.min.js），
-// Quartz 不会自动搬运它们，因此本插件在生成完成后复制资源并统一改写 HTML 引用，
-// 避免 fork 整个 latex 插件。
+// 背景：latex、graph、lightbox 组件会在页面里注入 jsdelivr 地址（katex 的 CSS 还是阻塞渲染的），
+// 国内网络访问 jsdelivr 经常很慢甚至不可达，表现为"刷新半天不出来"。
+// 这里在生成完成后统一改写 HTML/JS/CSS 中的引用，并把 quartz/static 下的本地副本复制进输出目录，
+// 避免 fork 上游插件。
 
 import fs from "node:fs"
 import path from "node:path"
 
-const CDN_PATTERN = /https:\/\/cdn\.jsdelivr\.net\/npm\/katex@[^/]+\/dist\//g
-const LOCAL_BASE = "/static/katex/"
+const RULES = [
+  [/https:\/\/cdn\.jsdelivr\.net\/npm\/katex@[^/]+\/dist\//g, "/static/katex/"],
+  [/https:\/\/cdn\.jsdelivr\.net\/npm\/d3@[^/]+\/dist\/d3\.min\.js/g, "/static/vendor/d3.min.js"],
+  [/https:\/\/cdn\.jsdelivr\.net\/npm\/pixi\.js@[^/]+\/dist\/pixi(?:\.min)?\.js/g, "/static/vendor/pixi.min.js"],
+  [/https:\/\/cdn\.jsdelivr\.net\/npm\/viewerjs@[^/]+\/dist\/viewer\.min\.js/g, "/static/vendor/viewer.min.js"],
+  [/https:\/\/cdn\.jsdelivr\.net\/npm\/viewerjs@[^/]+\/dist\/viewer\.min\.css/g, "/static/vendor/viewer.min.css"],
+]
+
+const REWRITABLE = new Set([".html", ".js", ".css"])
 
 function copyDir(src, dest) {
   if (!fs.existsSync(src)) return false
@@ -27,18 +33,24 @@ function copyDir(src, dest) {
   return true
 }
 
-function rewriteHtmlFiles(dir) {
+function rewriteTree(dir) {
   let changed = 0
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      changed += rewriteHtmlFiles(full)
-    } else if (entry.isFile() && entry.name.endsWith(".html")) {
-      const html = fs.readFileSync(full, "utf8")
-      if (html.includes("cdn.jsdelivr.net/npm/katex@")) {
-        fs.writeFileSync(full, html.replace(CDN_PATTERN, LOCAL_BASE))
-        changed += 1
-      }
+      changed += rewriteTree(full)
+      continue
+    }
+    if (!entry.isFile() || !REWRITABLE.has(path.extname(entry.name))) continue
+    let text = fs.readFileSync(full, "utf8")
+    if (!text.includes("cdn.jsdelivr.net")) continue
+    const before = text
+    for (const [pattern, replacement] of RULES) {
+      text = text.replace(pattern, replacement)
+    }
+    if (text !== before) {
+      fs.writeFileSync(full, text)
+      changed += 1
     }
   }
   return changed
@@ -50,13 +62,12 @@ export const LocalizeKatex = () => {
     async emit(ctx) {
       const outputDir = path.resolve(ctx.argv.output ?? "public")
       if (!fs.existsSync(outputDir)) return []
-      const assetsSrc = path.resolve("static/katex")
-      const assetsDest = path.join(outputDir, "static", "katex")
-      if (!fs.existsSync(path.join(assetsDest, "katex.min.css"))) {
-        copyDir(assetsSrc, assetsDest)
+      for (const name of ["katex", "vendor"]) {
+        const dest = path.join(outputDir, "static", name)
+        if (!fs.existsSync(dest)) copyDir(path.resolve("static", name), dest)
       }
-      const changed = rewriteHtmlFiles(outputDir)
-      console.log(`Localized KaTeX references in ${changed} HTML files`)
+      const changed = rewriteTree(outputDir)
+      console.log(`Localized CDN references in ${changed} output files`)
       return []
     },
   }
