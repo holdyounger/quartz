@@ -148,6 +148,7 @@ plugins:
     options:
       enableSiteMap: true
       enableRSS: true
+      rssLimit: 50
       maxContentChars: 300
   - source:
       repo: github:holdyounger/quartz
