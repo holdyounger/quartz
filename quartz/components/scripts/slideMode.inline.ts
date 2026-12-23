@@ -60,8 +60,15 @@ function injectStyles() {
     #${DECK_ID} .slide-inner {
       max-width: 1100px; width: 100%;
       max-height: 100%;
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       user-select: text;
+      scrollbar-width: thin;
+    }
+    #${DECK_ID} .slide-inner::-webkit-scrollbar { width: 8px; }
+    #${DECK_ID} .slide-inner::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.18); border-radius: 4px;
     }
     #${DECK_ID} .slide h1, #${DECK_ID} .slide h2 {
       font-size: clamp(28px, 3.6vw, 56px);
@@ -101,8 +108,8 @@ function injectStyles() {
       border-radius: 8px;
       padding: 1em 1.2em;
       font-size: clamp(12px, 1.1vw, 18px);
-      overflow: auto;
-      max-height: 60vh;
+      overflow-x: auto;
+      max-height: 80vh;
       text-align: left;
     }
     #${DECK_ID} .slide pre code { background: none; padding: 0; color: #e8eef5; }
